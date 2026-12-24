@@ -1,0 +1,61 @@
+﻿
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero">
+    <nav class="navbar">
+        <h2>Exam<span>Pro</span></h2>
+        <div>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a class="login-btn" href="/Login">Login</a>
+        </div>
+    </nav>
+
+    <section class="hero-content">
+        <div class="hero-text">
+            <p class="tag">SMART ONLINE EXAMINATION PLATFORM</p>
+            <h1>Examinations Made <span>Simple & Smart.</span></h1>
+            <p>
+                Experience a smarter way to conduct examinations.
+                Take tests, track performance and achieve your goals.
+            </p>
+            <a href="/Login" class="start-btn">Get Started →</a>
+        </div>
+
+        <div class="exam-card">
+            <div class="card-icon">📝</div>
+            <h2>Online Examination</h2>
+            <p>Your journey to success starts here.</p>
+            <div class="stat">
+                <strong>24/7</strong>
+                <span>Available Access</span>
+            </div>
+            <div class="stat">
+                <strong>100%</strong>
+                <span>Automated Evaluation</span>
+            </div>
+        </div>
+    </section>
+</div>
+
+<section class="features" id="features">
+    <h2>Why Choose ExamPro?</h2>
+    <div class="feature-grid">
+        <div class="feature">
+            <h3>⏱️ Smart Timer</h3>
+            <p>Complete examinations within the given time.</p>
+        </div>
+        <div class="feature">
+            <h3>📊 Instant Results</h3>
+            <p>Get your scores immediately after submission.</p>
+        </div>
+        <div class="feature">
+            <h3>🔒 Secure Exams</h3>
+            <p>A structured examination experience.</p>
+        </div>
+    </div>
+</section>
