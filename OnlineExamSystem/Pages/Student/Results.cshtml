@@ -1,0 +1,311 @@
+
+@page
+@model OnlineExamSystem.Pages.Student.ResultsModel
+
+@{
+    ViewData["Title"] = "My Results";
+
+    var totalAttempts = Model.Attempts.Count;
+    var totalCorrect = Model.Attempts.Sum(a => a.StudentAnswers.Count(x => x.IsCorrect));
+    var totalWrong = Model.Attempts.Sum(a => a.StudentAnswers.Count(x => !x.IsCorrect));
+    var totalEarnedMarks = Model.Attempts.Sum(a => a.Score);
+    var totalPossibleMarks = Model.Attempts.Sum(a => a.Exam?.Questions.Sum(q => q.Marks) ?? 0);
+
+    var averagePercentage = totalPossibleMarks > 0
+        ? (double)totalEarnedMarks / totalPossibleMarks * 100
+        : 0;
+}
+
+<style>
+    .results-page {
+        background: #f4f7fc;
+        min-height: 85vh;
+    }
+
+    .results-hero {
+        background: linear-gradient(120deg, #101d42, #155eef);
+        color: white;
+        padding: 32px;
+        border-radius: 20px;
+    }
+
+    .summary-card {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 16px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 5px 18px rgba(25,42,70,.04);
+    }
+
+    .summary-card h2 {
+        font-size: 32px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .summary-card p {
+        color: #718096;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .result-card {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 18px;
+        padding: 26px;
+        box-shadow: 0 5px 18px rgba(25,42,70,.04);
+    }
+
+    .question-card {
+        border: 1px solid #e5eaf3;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 15px;
+    }
+
+    .score-progress {
+        height: 10px;
+        border-radius: 20px;
+    }
+</style>
+
+<div class="results-page py-5">
+    <div class="container">
+
+        <!-- Header -->
+        <div class="results-hero mb-4">
+            <span class="badge bg-light text-primary mb-3">
+                EXAMPRO STUDENT PORTAL
+            </span>
+
+            <h1 class="fw-bold">My Examination Results</h1>
+
+            <p class="mb-0">
+                Track your progress, review your answers and improve your performance.
+            </p>
+        </div>
+
+        @if (Model.Attempts.Count == 0)
+        {
+            <div class="summary-card text-center p-5">
+                <h3>No Results Available</h3>
+                <p class="mb-4">
+                    Complete an examination to view your performance.
+                </p>
+                <a asp-page="/Student/Exams" class="btn btn-primary">
+                    Explore Exams
+                </a>
+            </div>
+        }
+        else
+        {
+            <!-- Overall Performance -->
+            <h4 class="fw-bold mb-3">Overall Performance</h4>
+
+            <div class="row g-3 mb-5">
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="summary-card">
+                        <p>TOTAL ATTEMPTS</p>
+                        <h2 class="text-primary">@totalAttempts</h2>
+                        <small class="text-muted">Exams completed</small>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="summary-card">
+                        <p>AVERAGE PERFORMANCE</p>
+                        <h2 class="text-success">
+                            @averagePercentage.ToString("F1")%
+                        </h2>
+                        <small class="text-muted">Overall percentage</small>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="summary-card">
+                        <p>CORRECT ANSWERS</p>
+                        <h2 class="text-success">@totalCorrect</h2>
+                        <small class="text-muted">Correct responses</small>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="summary-card">
+                        <p>INCORRECT ANSWERS</p>
+                        <h2 class="text-danger">@totalWrong</h2>
+                        <small class="text-muted">Incorrect responses</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Exam History -->
+            <h4 class="fw-bold mb-3">Examination History</h4>
+
+            @foreach (var attempt in Model.Attempts)
+            {
+                var totalQuestions = attempt.StudentAnswers.Count;
+                var correctAnswers = attempt.StudentAnswers.Count(a => a.IsCorrect);
+                var wrongAnswers = totalQuestions - correctAnswers;
+                var totalMarks = attempt.Exam?.Questions.Sum(q => q.Marks) ?? 0;
+
+                var percentage = totalMarks > 0
+                    ? (double)attempt.Score / totalMarks * 100
+                    : 0;
+
+                var grade = percentage >= 90 ? "A+" :
+                            percentage >= 80 ? "A" :
+                            percentage >= 70 ? "B" :
+                            percentage >= 60 ? "C" :
+                            percentage >= 50 ? "D" : "Needs Improvement";
+
+                var gradeColor = percentage >= 50 ? "success" : "danger";
+
+                <div class="result-card mb-4">
+
+                    <div class="d-flex justify-content-between flex-wrap gap-3">
+                        <div>
+                            <h4 class="fw-bold text-primary">
+                                @(attempt.Exam?.Title ?? "Examination")
+                            </h4>
+
+                            <p class="text-muted mb-0">
+                                Submitted:
+                                @attempt.SubmittedAt?.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
+                            </p>
+                        </div>
+
+                        <span class="badge bg-@gradeColor align-self-start fs-6">
+                            @grade
+                        </span>
+                    </div>
+
+                    <hr />
+
+                    <div class="row g-3 my-2">
+
+                        <div class="col-md-3">
+                            <div class="summary-card">
+                                <p>TOTAL SCORE</p>
+                                <h3 class="fw-bold text-primary">
+                                    @attempt.Score / @totalMarks
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="summary-card">
+                                <p>PERCENTAGE</p>
+                                <h3 class="fw-bold text-success">
+                                    @percentage.ToString("F1")%
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="summary-card">
+                                <p>CORRECT</p>
+                                <h3 class="fw-bold text-success">
+                                    @correctAnswers
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="summary-card">
+                                <p>INCORRECT</p>
+                                <h3 class="fw-bold text-danger">
+                                    @wrongAnswers
+                                </h3>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-3">
+                        <div class="d-flex justify-content-between mb-2">
+                            <strong>Score Progress</strong>
+                            <strong>@percentage.ToString("F1")%</strong>
+                        </div>
+
+                        <div class="progress score-progress">
+                            <div class="progress-bar bg-success"
+                                 role="progressbar"
+                                 style="width: @(Math.Clamp(percentage, 0, 100))%">
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <h5 class="fw-bold mb-3">Question-wise Review</h5>
+
+                    @if (attempt.StudentAnswers.Count == 0)
+                    {
+                        <p class="text-muted">
+                            No answer details available.
+                        </p>
+                    }
+                    else
+                    {
+                        @for (int i = 0; i < attempt.StudentAnswers.Count; i++)
+                        {
+                            var answer = attempt.StudentAnswers[i];
+                            var question = answer.Question;
+
+                            <div class="question-card">
+
+                                <div class="d-flex justify-content-between flex-wrap gap-2">
+                                    <h6 class="fw-bold">
+                                        Question @(i + 1)
+                                    </h6>
+
+                                    @if (answer.IsCorrect)
+                                    {
+                                        <span class="badge bg-success">Correct</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Incorrect</span>
+                                    }
+                                </div>
+
+                                <p class="mt-3">
+                                    @(question?.QuestionText ?? "Question unavailable")
+                                </p>
+
+                                <p class="mb-1">
+                                    <strong>Your Answer:</strong>
+                                    @(string.IsNullOrWhiteSpace(answer.SelectedOption)
+                                        ? "Not answered"
+                                        : answer.SelectedOption)
+                                </p>
+
+                                <p class="mb-1">
+                                    <strong>Correct Answer:</strong>
+                                    @(question?.CorrectOption ?? "Unavailable")
+                                </p>
+
+                                <p class="mb-0 text-muted">
+                                    Marks Awarded: @answer.MarksAwarded
+                                </p>
+
+                            </div>
+                        }
+                    }
+
+                </div>
+            }
+        }
+
+        <a asp-page="/Student/Dashboard"
+           class="btn btn-outline-primary">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+</div>

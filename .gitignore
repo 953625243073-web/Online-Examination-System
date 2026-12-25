@@ -1,0 +1,20 @@
+# .NET build files
+bin/
+obj/
+
+# Database files
+*.db
+*.db-shm
+*.db-wal
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# IDE files
+.vs/
+.vscode/
+
+# Logs
+*.log

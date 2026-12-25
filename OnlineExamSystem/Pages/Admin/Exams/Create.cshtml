@@ -1,0 +1,38 @@
+@page
+@model OnlineExamSystem.Pages.Admin.Exams.CreateModel
+
+@{
+    ViewData["Title"] = "Create Exam";
+}
+
+<div class="container py-5">
+    <div class="card shadow-sm border-0 rounded-4 p-4 mx-auto" style="max-width:650px">
+        <h2 class="fw-bold text-primary">Create New Exam</h2>
+        <p class="text-muted">Enter examination details below.</p>
+
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Title" class="form-label">Exam Title</label>
+                <input asp-for="Input.Title" class="form-control" />
+                <span asp-validation-for="Input.Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Description" class="form-label">Description</label>
+                <textarea asp-for="Input.Description" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Input.Description" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Input.DurationMinutes" class="form-label">Duration (Minutes)</label>
+                <input asp-for="Input.DurationMinutes" type="number" class="form-control" />
+                <span asp-validation-for="Input.DurationMinutes" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Save Exam</button>
+            <a href="/Admin/Dashboard" class="btn btn-outline-secondary w-100 mt-2">Cancel</a>
+        </form>
+    </div>
+</div>

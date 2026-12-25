@@ -1,0 +1,77 @@
+@page "{examId:int}"
+@model OnlineExamSystem.Pages.Admin.Exams.AddQuestionModel
+
+@{
+    ViewData["Title"] = "Add Questions";
+}
+
+<div class="container py-5">
+    <div class="card shadow-sm border-0 rounded-4 p-4 mx-auto"
+         style="max-width:700px">
+
+        <h2 class="text-primary fw-bold">Add Questions</h2>
+        <h5>@Model.Exam?.Title</h5>
+        <p class="text-muted">Create multiple-choice questions.</p>
+
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.QuestionText" class="form-label">
+                    Question
+                </label>
+                <textarea asp-for="Input.QuestionText"
+                          class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Option A</label>
+                <input asp-for="Input.OptionA" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Option B</label>
+                <input asp-for="Input.OptionB" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Option C</label>
+                <input asp-for="Input.OptionC" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Option D</label>
+                <input asp-for="Input.OptionD" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.CorrectOption" class="form-label">
+                    Correct Answer
+                </label>
+                <select asp-for="Input.CorrectOption" class="form-select">
+                    <option value="A">Option A</option>
+                    <option value="B">Option B</option>
+                    <option value="C">Option C</option>
+                    <option value="D">Option D</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Input.Marks" class="form-label">
+                    Marks
+                </label>
+                <input asp-for="Input.Marks"
+                       type="number" class="form-control" />
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Save Question
+            </button>
+
+            <a href="/Admin/Dashboard"
+               class="btn btn-outline-secondary w-100 mt-2">
+                Back to Dashboard
+            </a>
+        </form>
+    </div>
+</div>

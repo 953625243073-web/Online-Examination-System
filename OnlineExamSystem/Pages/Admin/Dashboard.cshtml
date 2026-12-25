@@ -1,0 +1,189 @@
+
+@page
+@model OnlineExamSystem.Pages.Admin.DashboardModel
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    .admin-page {
+        background: #f4f7fc;
+        min-height: 85vh;
+        padding: 40px 0;
+    }
+
+    .admin-hero {
+        background: linear-gradient(120deg, #101d42, #155eef);
+        color: white;
+        border-radius: 20px;
+        padding: 35px;
+        margin-bottom: 30px;
+        box-shadow: 0 10px 25px rgba(21, 94, 239, .15);
+    }
+
+    .admin-stat {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 18px;
+        padding: 24px;
+        height: 100%;
+        box-shadow: 0 5px 18px rgba(25,42,70,.04);
+        transition: .2s;
+    }
+
+    .admin-stat:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(25,42,70,.09);
+    }
+
+    .stat-icon {
+        font-size: 27px;
+        margin-bottom: 12px;
+    }
+
+    .admin-stat h2 {
+        font-size: 34px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .admin-stat p {
+        color: #718096;
+        font-size: 13px;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: .5px;
+    }
+
+    .admin-actions {
+        background: white;
+        border-radius: 18px;
+        padding: 28px;
+        border: 1px solid #e8edf5;
+    }
+
+    .admin-action-link {
+        display: block;
+        text-decoration: none;
+        border: 1px solid #e5eaf3;
+        padding: 22px;
+        border-radius: 14px;
+        color: #172b4d;
+        font-weight: 700;
+        transition: .2s;
+        height: 100%;
+    }
+
+    .admin-action-link:hover {
+        background: #edf4ff;
+        border-color: #2563eb;
+        transform: translateY(-3px);
+    }
+
+    .action-icon {
+        font-size: 25px;
+        margin-bottom: 12px;
+    }
+</style>
+
+<div class="admin-page">
+    <div class="container">
+
+        <!-- Welcome Section -->
+        <div class="admin-hero">
+            <span class="badge bg-light text-primary mb-3">
+                EXAMPRO ADMINISTRATION
+            </span>
+
+            <h1 class="fw-bold">Welcome to Admin Dashboard 👋</h1>
+
+            <p class="mb-0">
+                Manage examinations, monitor registered students
+                and track examination activities from one place.
+            </p>
+        </div>
+
+        <!-- Statistics -->
+        <div class="row g-4 mb-5">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="admin-stat">
+                    <div class="stat-icon">📚</div>
+                    <p>TOTAL EXAMS</p>
+                    <h2 class="text-primary">@Model.TotalExams</h2>
+                    <small class="text-muted">Examinations created</small>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="admin-stat">
+                    <div class="stat-icon">🌐</div>
+                    <p>PUBLISHED EXAMS</p>
+                    <h2 class="text-success">@Model.PublishedExams</h2>
+                    <small class="text-muted">Available examinations</small>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="admin-stat">
+                    <div class="stat-icon">👨‍🎓</div>
+                    <p>REGISTERED STUDENTS</p>
+                    <h2 class="text-info">@Model.TotalStudents</h2>
+                    <small class="text-muted">Student accounts</small>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="admin-stat">
+                    <div class="stat-icon">📝</div>
+                    <p>EXAM ATTEMPTS</p>
+                    <h2 class="text-warning">@Model.TotalAttempts</h2>
+                    <small class="text-muted">Total attempts submitted</small>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Management -->
+        <div class="admin-actions">
+            <h3 class="fw-bold mb-2">Examination Management</h3>
+
+            <p class="text-muted mb-4">
+                Create examinations, add questions and manage publication.
+            </p>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <a asp-page="/Admin/Exams/Create"
+                       class="admin-action-link">
+                        <div class="action-icon">➕</div>
+                        Create New Examination
+                        <div class="small text-muted mt-2">
+                            Set up a new examination with title,
+                            description and duration.
+                        </div>
+                    </a>
+                </div>
+
+                <div class="col-md-6">
+                    <a asp-page="/Admin/Exams/Index"
+                       class="admin-action-link">
+                        <div class="action-icon">📋</div>
+                        Manage Examinations
+                        <div class="small text-muted mt-2">
+                            View, edit, publish and manage existing exams.
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="text-center text-muted mt-4 small">
+            ExamPro Administration Panel · 2026
+        </div>
+
+    </div>
+</div>

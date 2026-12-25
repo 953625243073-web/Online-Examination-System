@@ -1,0 +1,46 @@
+
+@page
+@model OnlineExamSystem.Pages.Student.ExamsModel
+
+@{
+    ViewData["Title"] = "Available Exams";
+}
+
+<div class="container py-5">
+    <h2 class="fw-bold text-primary">Available Examinations</h2>
+    <p class="text-muted">Choose an examination and test your knowledge.</p>
+
+    @if (Model.AvailableExams.Count == 0)
+    {
+        <div class="card border-0 shadow-sm rounded-4 p-5 text-center mt-4">
+            <h4>No Exams Available</h4>
+            <p class="text-muted">There are currently no published examinations.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4 mt-2">
+            @foreach (var exam in Model.AvailableExams)
+            {
+                <div class="col-md-6">
+                    <div class="card shadow-sm border-0 rounded-4 p-4 h-100">
+                        <h4 class="fw-bold text-primary">@exam.Title</h4>
+                        <p class="text-muted">@exam.Description</p>
+                        <p><strong>Duration:</strong> @exam.DurationMinutes minutes</p>
+                        <p><strong>Questions:</strong> @exam.Questions.Count</p>
+
+                        <a href="/Student/Attempt/@exam.Id"
+                           class="btn btn-primary">
+                            Start Examination
+                        </a>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <a href="/Student/Dashboard"
+       class="btn btn-outline-secondary mt-4">
+        Back to Dashboard
+    </a>
+</div>

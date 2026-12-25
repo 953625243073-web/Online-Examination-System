@@ -1,45 +1,239 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - OnlineExamSystem</title>
-    <script type="importmap"></script>
+
+    <title>@ViewData["Title"] - ExamPro</title>
+
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/OnlineExamSystem.styles.css" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fc;
+            color: #172b4d;
+            margin: 0;
+        }
+
+        .exampro-navbar {
+            background: #101d42;
+            padding: 14px 0;
+            box-shadow: 0 4px 20px rgba(16, 29, 66, .12);
+        }
+
+        .exampro-brand {
+            color: white !important;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .brand-highlight {
+            color: #69a0ff;
+        }
+
+        .exampro-navbar .nav-link {
+            color: #dce6fa !important;
+            font-weight: 500;
+            padding: 10px 14px !important;
+            transition: .2s;
+        }
+
+        .exampro-navbar .nav-link:hover {
+            color: white !important;
+            background: rgba(255,255,255,.10);
+            border-radius: 9px;
+        }
+
+        .nav-login {
+            border: 1px solid #719fff;
+            border-radius: 9px;
+            margin-left: 8px;
+        }
+
+        .nav-register {
+            background: #2563eb;
+            color: white !important;
+            border-radius: 9px;
+            margin-left: 8px;
+        }
+
+        .nav-register:hover {
+            background: #3978f5 !important;
+        }
+
+        .exampro-main {
+            min-height: 75vh;
+        }
+
+        .exampro-footer {
+            background: #101d42;
+            color: #cbd5e1;
+            padding: 28px 0;
+            margin-top: 40px;
+        }
+
+        .exampro-footer strong {
+            color: white;
+            font-size: 20px;
+        }
+
+        .exampro-footer p {
+            margin: 5px 0 0;
+            font-size: 13px;
+        }
+
+        .navbar-toggler {
+            border-color: #64748b;
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        @@media(max-width: 576px) {
+            .exampro-brand {
+                font-size: 22px;
+            }
+
+            .nav-login, .nav-register {
+                margin: 5px 0;
+            }
+        }
+    </style>
 </head>
+
 <body>
+
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg exampro-navbar">
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">OnlineExamSystem</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
+
+                <a class="navbar-brand exampro-brand"
+                   asp-page="/Index">
+                    Exam<span class="brand-highlight">Pro</span>
+                    <span style="font-size:10px; color:#9db7e9;">
+                        PORTAL
+                    </span>
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#examproNavigation"
+                        aria-controls="examproNavigation"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
+
+                <div class="collapse navbar-collapse"
+                     id="examproNavigation">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                            <a class="nav-link" asp-page="/Index">
+                                Home
+                            </a>
                         </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
-                        </li>
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Dashboard">
+                                        Admin Dashboard
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Exams">
+                                        Manage Exams
+                                    </a>
+                                </li>
+                            }
+
+                            @if (User.IsInRole("Student"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Dashboard">
+                                        Dashboard
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Exams">
+                                        Available Exams
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Student/Results">
+                                        My Results
+                                    </a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="#features">
+                                    Features
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link nav-login"
+                                   href="/Account/Login">
+                                    Login
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link nav-register"
+                                   href="/Account/Register">
+                                    Get Started
+                                </a>
+                            </li>
+                        }
+
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
-            @RenderBody()
-        </main>
-    </div>
 
-    <footer class="border-top footer text-muted">
+    <main role="main" class="exampro-main">
+        @RenderBody()
+    </main>
+
+    <footer class="exampro-footer">
         <div class="container">
-            &copy; 2026 - OnlineExamSystem - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <strong>ExamPro</strong>
+                    <p>Smart Learning. Better Assessments.</p>
+                </div>
+
+                <div class="col-md-6 text-md-end mt-3 mt-md-0">
+                    <p>© @DateTime.Now.Year ExamPro. All rights reserved.</p>
+                    <a href="/Privacy"
+                       class="text-decoration-none"
+                       style="color:#9db7e9;">
+                        Privacy Policy
+                    </a>
+                </div>
+            </div>
         </div>
     </footer>
 
@@ -48,5 +242,6 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
+
 </body>
 </html>

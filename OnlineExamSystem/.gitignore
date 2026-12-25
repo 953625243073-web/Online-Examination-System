@@ -1,0 +1,60 @@
+
+# Build files
+bin/
+obj/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# User-specific files
+.vs/
+.vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+# Build files
+bin/
+obj/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# User-specific files
+.vs/
+.vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log# Build files
+bin/
+obj/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# User-specific files
+.vs/
+.vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log

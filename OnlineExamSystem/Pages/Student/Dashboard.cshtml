@@ -1,0 +1,58 @@
+
+@page
+@model OnlineExamSystem.Pages.Student.DashboardModel
+
+@{
+    ViewData["Title"] = "Student Dashboard";
+}
+
+<div class="container py-5">
+    <h2 class="fw-bold text-primary">
+        Welcome, @Model.StudentName!
+    </h2>
+
+    <p class="text-muted">
+        Welcome to your ExamPro student dashboard.
+    </p>
+
+    <div class="row g-4 mt-3">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h6 class="text-muted">Available Exams</h6>
+                <h2 class="text-primary">@Model.AvailableExams</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h6 class="text-muted">Completed Exams</h6>
+                <h2 class="text-success">@Model.CompletedExams</h2>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4 p-4">
+                <h6 class="text-muted">Total Score</h6>
+                <h2 class="text-warning">@Model.TotalScore</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4 p-4 mt-5">
+        <h4 class="fw-bold">Examination Activities</h4>
+        <p class="text-muted">
+            View available exams and track your performance.
+        </p>
+
+        <a href="/Student/Exams" class="btn btn-primary">
+            Explore Available Exams
+        </a>
+
+        <a href="/Student/Results"
+           class="btn btn-outline-primary mt-2">
+            View My Results
+        </a>
+    </div>
+</div>
+
+

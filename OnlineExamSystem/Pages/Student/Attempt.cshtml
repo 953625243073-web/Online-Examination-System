@@ -1,0 +1,151 @@
+
+@page "{id:int}"
+@model OnlineExamSystem.Pages.Student.AttemptModel
+
+@{
+    ViewData["Title"] = "Online Examination";
+}
+
+<div class="container py-5">
+
+    @if (Model.Exam != null)
+    {
+        <div class="card border-0 shadow-sm rounded-4 p-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold text-primary">@Model.Exam.Title</h2>
+                    <p class="text-muted mb-0">@Model.Exam.Description</p>
+                </div>
+
+                <div class="badge bg-danger p-3 fs-6">
+                    Time: <span id="timer">@Model.Exam.DurationMinutes:00</span>
+                </div>
+            </div>
+
+            <hr />
+
+            @if (Model.Exam.Questions.Count == 0)
+            {
+                <div class="alert alert-warning">
+                    No questions have been added to this examination yet.
+                </div>
+            }
+            else
+            {
+                <form method="post" id="examForm">
+                    <input type="hidden" name="id" value="@Model.Exam.Id" />
+
+                    @for (int i = 0; i < Model.Exam.Questions.Count; i++)
+                    {
+                        var question = Model.Exam.Questions[i];
+
+                        <div class="card border rounded-3 p-4 mb-4">
+
+                            <h5 class="fw-bold mb-3">
+                                Question @(i + 1)
+                                <span class="text-muted small">
+                                    (@question.Marks marks)
+                                </span>
+                            </h5>
+
+                            <p class="fs-5">@question.QuestionText</p>
+
+                            <div class="form-check mb-2">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="Answers[@question.Id]"
+                                       value="A"
+                                       id="q@(question.Id)A" />
+                                <label class="form-check-label"
+                                       for="q@(question.Id)A">
+                                    A. @question.OptionA
+                                </label>
+                            </div>
+
+                            <div class="form-check mb-2">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="Answers[@question.Id]"
+                                       value="B"
+                                       id="q@(question.Id)B" />
+                                <label class="form-check-label"
+                                       for="q@(question.Id)B">
+                                    B. @question.OptionB
+                                </label>
+                            </div>
+
+                            <div class="form-check mb-2">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="Answers[@question.Id]"
+                                       value="C"
+                                       id="q@(question.Id)C" />
+                                <label class="form-check-label"
+                                       for="q@(question.Id)C">
+                                    C. @question.OptionC
+                                </label>
+                            </div>
+
+                            <div class="form-check mb-2">
+                                <input class="form-check-input"
+                                       type="radio"
+                                       name="Answers[@question.Id]"
+                                       value="D"
+                                       id="q@(question.Id)D" />
+                                <label class="form-check-label"
+                                       for="q@(question.Id)D">
+                                    D. @question.OptionD
+                                </label>
+                            </div>
+
+                        </div>
+                    }
+
+                    <div class="text-end">
+                        <button type="submit"
+                                class="btn btn-success btn-lg px-5"
+                                onclick="return confirm('Are you sure you want to submit your examination?');">
+                            Submit Examination
+                        </button>
+                    </div>
+                </form>
+            }
+
+        </div>
+    }
+</div>
+
+@if (Model.Exam != null && Model.Exam.Questions.Count > 0)
+{
+    <script>
+        let remainingSeconds = @((Model.Exam.DurationMinutes > 0
+            ? Model.Exam.DurationMinutes
+            : 30) * 60);
+
+        const timerElement = document.getElementById("timer");
+        const examForm = document.getElementById("examForm");
+
+        function updateTimer() {
+            const minutes = Math.floor(remainingSeconds / 60);
+            const seconds = remainingSeconds % 60;
+
+            timerElement.textContent =
+                String(minutes).padStart(2, '0') + ":" +
+                String(seconds).padStart(2, '0');
+
+            if (remainingSeconds <= 0) {
+                clearInterval(timerInterval);
+                alert("Time is over! Your examination will be submitted.");
+                examForm.submit();
+                return;
+            }
+
+            remainingSeconds--;
+        }
+
+        updateTimer();
+
+        const timerInterval = setInterval(updateTimer, 1000);
+    </script>
+}

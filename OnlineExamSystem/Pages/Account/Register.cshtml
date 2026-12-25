@@ -1,0 +1,81 @@
+
+@page
+@model OnlineExamSystem.Pages.Account.RegisterModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container py-5">
+    <div class="card shadow-sm border-0 rounded-4 p-4 mx-auto"
+         style="max-width: 450px">
+
+        <h2 class="text-primary fw-bold text-center">
+            Create Student Account
+        </h2>
+
+        <p class="text-muted text-center">
+            Join ExamPro and start learning.
+        </p>
+
+        <form method="post">
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Input.FullName" class="form-label">
+                    Full Name
+                </label>
+                <input asp-for="Input.FullName"
+                       class="form-control"
+                       placeholder="Enter your full name" />
+                <span asp-validation-for="Input.FullName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Email" class="form-label">
+                    Email Address
+                </label>
+                <input asp-for="Input.Email"
+                       class="form-control"
+                       placeholder="Enter your email" />
+                <span asp-validation-for="Input.Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.Password" class="form-label">
+                    Password
+                </label>
+                <input asp-for="Input.Password"
+                       type="password"
+                       class="form-control" />
+                <span asp-validation-for="Input.Password"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Input.ConfirmPassword"
+                       class="form-label">
+                    Confirm Password
+                </label>
+                <input asp-for="Input.ConfirmPassword"
+                       type="password"
+                       class="form-control" />
+                <span asp-validation-for="Input.ConfirmPassword"
+                      class="text-danger"></span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-primary w-100">
+                Register
+            </button>
+        </form>
+
+        <p class="text-center mt-3">
+            Already have an account?
+            <a href="/Account/Login">Login here</a>
+        </p>
+    </div>
+</div>
